@@ -1,4 +1,4 @@
-import type { Difficulty, Operation } from "./math";
+import type { Difficulty, Operation, Pattern } from "./math";
 
 export interface SessionResult {
   op: Operation;
@@ -7,7 +7,7 @@ export interface SessionResult {
   correct: number;
   totalMs: number;
   fastestMs: number;
-  missed: { prompt: string; answer: number; given: number | null }[];
+  missed: { prompt: string; answer: number; given: number | null; pattern?: Pattern }[];
   finishedAt: number;
   /** ms-per-question pace used by the bot during this session */
   botMs?: number;

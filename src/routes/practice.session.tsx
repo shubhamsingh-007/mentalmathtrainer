@@ -125,6 +125,7 @@ function Session() {
           prompt: questionRef.current.prompt,
           answer: questionRef.current.answer,
           given,
+          pattern: curPattern,
         });
       }
       setFeedback(wasCorrect ? "correct" : "wrong");

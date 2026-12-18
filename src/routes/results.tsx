@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
+import { CoachFeedback } from "@/components/CoachFeedback";
 import { OPERATIONS } from "@/lib/math";
 import { getLastResult, type SessionResult } from "@/lib/progress";
 
@@ -106,6 +107,8 @@ function Results() {
           <Tile label="Avg time" value={`${(avgMs / 1000).toFixed(1)}s`} />
           <Tile label="Fastest" value={`${(r.fastestMs / 1000).toFixed(1)}s`} />
         </div>
+
+        {r.missed.length > 0 ? <CoachFeedback result={r} /> : null}
 
         {r.missed.length > 0 ? (
           <section className="mt-10">

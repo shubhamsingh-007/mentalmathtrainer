@@ -67,6 +67,15 @@ export function recordResult(pattern: Pattern, correct: boolean) {
   save(state);
 }
 
+/** Lifetime results per question type, for the results-screen coach. */
+export function getPatternStats(): { pattern: Pattern; seen: number; correct: number }[] {
+  const state = load();
+  return (Object.keys(state.byPattern) as Pattern[]).flatMap((pattern) => {
+    const s = state.byPattern[pattern];
+    return s ? [{ pattern, seen: s.seen, correct: s.correct }] : [];
+  });
+}
+
 function weightFor(stat: PatternStat | undefined): number {
   if (!stat || stat.recent.length === 0) return 2; // mild bias toward unseen
   const acc = stat.recent.filter(Boolean).length / stat.recent.length;
